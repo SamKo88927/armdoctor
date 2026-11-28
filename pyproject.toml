@@ -1,0 +1,65 @@
+[project]
+name = "armdoctor"
+version = "0.1.0"
+description = "Fault detection for MuJoCo-modelled robot arms: a self-test trajectory, residuals against a nominal twin, a health report (evaluated in simulation only)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Sam Ko" }]
+requires-python = ">=3.12"
+keywords = ["robotics", "mujoco", "fault-detection", "diagnostics", "digital-twin", "robot-arm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "mjguard>=0.5.0",
+    "mujoco>=3.2",
+    "numpy>=2.0",
+]
+
+[project.scripts]
+armdoctor = "armdoctor.cli:main"
+
+[project.urls]
+Repository = "https://github.com/SamKo88927/armdoctor"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "matplotlib>=3.11.2",
+    "roarm-mcp==0.1.1",
+    "ruff",
+    "pyright",
+]
+
+[tool.pytest.ini_options]
+markers = ["slow: long simulation sweeps (deselect with -m 'not slow')"]
+addopts = "-m 'not slow'"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pyright]
+include = ["src"]
+typeCheckingMode = "strict"
+reportUnknownMemberType = false
+reportUnknownVariableType = false
+reportUnknownArgumentType = false
+reportMissingTypeStubs = false
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["RUF001"]  # report tables and figure labels use typographic characters (°, ×, –)

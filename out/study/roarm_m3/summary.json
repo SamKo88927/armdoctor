@@ -1,0 +1,2285 @@
+{
+ "note": "simulation only: synthetic perturbed plant vs nominal twin; not validated on hardware",
+ "robot": "roarm_m3",
+ "joints": [
+  "base",
+  "shoulder",
+  "elbow",
+  "wrist_pitch",
+  "wrist_roll"
+ ],
+ "jitter": 0.0,
+ "selftest_s": 65.9,
+ "wall_s": 525,
+ "workers": 14,
+ "runs": {
+  "fit": 200,
+  "thr": 1000,
+  "fa": 2000,
+  "train": 890,
+  "test": 1068,
+  "offgrid": 816,
+  "multi": 336
+ },
+ "n_features": 40,
+ "threshold": {
+  "rule": "split-conformal: ceil((n+1)(1-alpha))-th smallest of n threshold-run scores, alpha = 0.05",
+  "value": 3.458,
+  "threshold_runs": 1000
+ },
+ "false_alarm_test": {
+  "rate": 0.047,
+  "n": 2000,
+  "k": 94,
+  "ci95": [
+   0.0386,
+   0.0572
+  ]
+ },
+ "false_alarm_np_quantile_rule": {
+  "threshold": 3.439,
+  "rate": 0.047,
+  "ci95": [
+   0.0386,
+   0.0572
+  ]
+ },
+ "false_alarm_vs_threshold_set_size": {
+  "100": {
+   "conformal": {
+    "mean": 0.0476,
+    "p05_p95": [
+     0.0215,
+     0.093
+    ],
+    "share_above_6pct": 0.181
+   },
+   "np_quantile": {
+    "mean": 0.0566,
+    "p05_p95": [
+     0.029,
+     0.101
+    ],
+    "share_above_6pct": 0.304
+   }
+  },
+  "300": {
+   "conformal": {
+    "mean": 0.0457,
+    "p05_p95": [
+     0.0345,
+     0.0615
+    ],
+    "share_above_6pct": 0.061
+   },
+   "np_quantile": {
+    "mean": 0.0484,
+    "p05_p95": [
+     0.0345,
+     0.0645
+    ],
+    "share_above_6pct": 0.102
+   }
+  },
+  "1000": {
+   "conformal": {
+    "mean": 0.0459,
+    "p05_p95": [
+     0.0375,
+     0.0555
+    ],
+    "share_above_6pct": 0.007
+   },
+   "np_quantile": {
+    "mean": 0.0466,
+    "p05_p95": [
+     0.0385,
+     0.0555
+    ],
+    "share_above_6pct": 0.013
+   }
+  }
+ },
+ "classifier_k": 15,
+ "classifier_cv_accuracy_train": 0.648,
+ "detected_test_runs": 649,
+ "test_runs": 1068,
+ "type_accuracy_of_detected": 0.9646,
+ "joint_accuracy_when_type_right": 0.9824,
+ "confusion": {
+  "classes": [
+   "healthy",
+   "payload",
+   "zero_offset",
+   "friction",
+   "gain",
+   "backlash"
+  ],
+  "counts": [
+   [
+    1906,
+    0,
+    70,
+    24,
+    0,
+    0
+   ],
+   [
+    0,
+    47,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    220,
+    0,
+    73,
+    6,
+    0,
+    1
+   ],
+   [
+    150,
+    0,
+    5,
+    84,
+    0,
+    1
+   ],
+   [
+    5,
+    0,
+    1,
+    0,
+    233,
+    1
+   ],
+   [
+    44,
+    0,
+    5,
+    1,
+    1,
+    189
+   ]
+  ]
+ },
+ "min_detectable": {
+  "payload@tcp": {
+   "value": 0.02,
+   "unit": "kg",
+   "smallest_tested": true
+  },
+  "zero_offset@base": {
+   "value": null,
+   "unit": "deg",
+   "smallest_tested": false
+  },
+  "zero_offset@shoulder": {
+   "value": 1.0,
+   "unit": "deg",
+   "smallest_tested": false
+  },
+  "zero_offset@elbow": {
+   "value": null,
+   "unit": "deg",
+   "smallest_tested": false
+  },
+  "zero_offset@wrist_pitch": {
+   "value": null,
+   "unit": "deg",
+   "smallest_tested": false
+  },
+  "zero_offset@wrist_roll": {
+   "value": null,
+   "unit": "deg",
+   "smallest_tested": false
+  },
+  "friction@base": {
+   "value": 3.0,
+   "unit": "x",
+   "smallest_tested": false
+  },
+  "friction@shoulder": {
+   "value": null,
+   "unit": "x",
+   "smallest_tested": false
+  },
+  "friction@elbow": {
+   "value": 3.0,
+   "unit": "x",
+   "smallest_tested": false
+  },
+  "friction@wrist_pitch": {
+   "value": 3.0,
+   "unit": "x",
+   "smallest_tested": false
+  },
+  "friction@wrist_roll": {
+   "value": 2.0,
+   "unit": "x",
+   "smallest_tested": false
+  },
+  "gain@base": {
+   "value": 0.8,
+   "unit": "x",
+   "smallest_tested": false
+  },
+  "gain@shoulder": {
+   "value": 0.9,
+   "unit": "x",
+   "smallest_tested": true
+  },
+  "gain@elbow": {
+   "value": 0.9,
+   "unit": "x",
+   "smallest_tested": true
+  },
+  "gain@wrist_pitch": {
+   "value": 0.8,
+   "unit": "x",
+   "smallest_tested": false
+  },
+  "gain@wrist_roll": {
+   "value": 0.9,
+   "unit": "x",
+   "smallest_tested": true
+  },
+  "backlash@base": {
+   "value": 0.1,
+   "unit": "deg",
+   "smallest_tested": true
+  },
+  "backlash@shoulder": {
+   "value": 0.25,
+   "unit": "deg",
+   "smallest_tested": false
+  },
+  "backlash@elbow": {
+   "value": 0.25,
+   "unit": "deg",
+   "smallest_tested": false
+  },
+  "backlash@wrist_pitch": {
+   "value": 0.25,
+   "unit": "deg",
+   "smallest_tested": false
+  },
+  "backlash@wrist_roll": {
+   "value": 0.5,
+   "unit": "deg",
+   "smallest_tested": false
+  }
+ },
+ "cells": [
+  {
+   "fault": "payload",
+   "joint": null,
+   "magnitude": 0.02,
+   "unit": "kg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 11,
+   "type_and_joint_correct": 11,
+   "median_score": 5.13
+  },
+  {
+   "fault": "payload",
+   "joint": null,
+   "magnitude": 0.05,
+   "unit": "kg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 15.13
+  },
+  {
+   "fault": "payload",
+   "joint": null,
+   "magnitude": 0.1,
+   "unit": "kg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 37.37
+  },
+  {
+   "fault": "payload",
+   "joint": null,
+   "magnitude": 0.2,
+   "unit": "kg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 80.12
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "base",
+   "magnitude": 0.25,
+   "unit": "deg",
+   "n": 12,
+   "detected": 2,
+   "detection_rate": 0.167,
+   "detection_ci95": [
+    0.047,
+    0.448
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 1,
+   "median_score": 2.4
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "base",
+   "magnitude": 0.5,
+   "unit": "deg",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.24
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "base",
+   "magnitude": 1.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 2,
+   "detection_rate": 0.167,
+   "detection_ci95": [
+    0.047,
+    0.448
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 0,
+   "median_score": 2.43
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "base",
+   "magnitude": 2.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.25
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "base",
+   "magnitude": 3.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.01
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "shoulder",
+   "magnitude": 0.25,
+   "unit": "deg",
+   "n": 12,
+   "detected": 2,
+   "detection_rate": 0.167,
+   "detection_ci95": [
+    0.047,
+    0.448
+   ],
+   "type_correct": 2,
+   "type_and_joint_correct": 0,
+   "median_score": 2.59
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "shoulder",
+   "magnitude": 0.5,
+   "unit": "deg",
+   "n": 12,
+   "detected": 7,
+   "detection_rate": 0.583,
+   "detection_ci95": [
+    0.3195,
+    0.8067
+   ],
+   "type_correct": 7,
+   "type_and_joint_correct": 5,
+   "median_score": 3.63
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "shoulder",
+   "magnitude": 1.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 7.78
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "shoulder",
+   "magnitude": 2.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 15.18
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "shoulder",
+   "magnitude": 3.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 22.32
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "elbow",
+   "magnitude": 0.25,
+   "unit": "deg",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 0,
+   "median_score": 2.32
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "elbow",
+   "magnitude": 0.5,
+   "unit": "deg",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 0,
+   "median_score": 2.06
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "elbow",
+   "magnitude": 1.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 2,
+   "detection_rate": 0.167,
+   "detection_ci95": [
+    0.047,
+    0.448
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 0,
+   "median_score": 2.69
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "elbow",
+   "magnitude": 2.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 5,
+   "detection_rate": 0.417,
+   "detection_ci95": [
+    0.1933,
+    0.6805
+   ],
+   "type_correct": 5,
+   "type_and_joint_correct": 5,
+   "median_score": 3.22
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "elbow",
+   "magnitude": 3.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 10,
+   "detection_rate": 0.833,
+   "detection_ci95": [
+    0.552,
+    0.953
+   ],
+   "type_correct": 9,
+   "type_and_joint_correct": 9,
+   "median_score": 5.08
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_pitch",
+   "magnitude": 0.25,
+   "unit": "deg",
+   "n": 12,
+   "detected": 2,
+   "detection_rate": 0.167,
+   "detection_ci95": [
+    0.047,
+    0.448
+   ],
+   "type_correct": 2,
+   "type_and_joint_correct": 0,
+   "median_score": 2.35
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_pitch",
+   "magnitude": 0.5,
+   "unit": "deg",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.05
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_pitch",
+   "magnitude": 1.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.24
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_pitch",
+   "magnitude": 2.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 1,
+   "median_score": 2.31
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_pitch",
+   "magnitude": 3.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 3,
+   "detection_rate": 0.25,
+   "detection_ci95": [
+    0.0889,
+    0.5323
+   ],
+   "type_correct": 3,
+   "type_and_joint_correct": 3,
+   "median_score": 2.96
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_roll",
+   "magnitude": 0.25,
+   "unit": "deg",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.14
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_roll",
+   "magnitude": 0.5,
+   "unit": "deg",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 1,
+   "median_score": 2.13
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_roll",
+   "magnitude": 1.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.65
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_roll",
+   "magnitude": 2.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 2,
+   "detection_rate": 0.167,
+   "detection_ci95": [
+    0.047,
+    0.448
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 1,
+   "median_score": 2.43
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_roll",
+   "magnitude": 3.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 1,
+   "median_score": 2.19
+  },
+  {
+   "fault": "friction",
+   "joint": "base",
+   "magnitude": 1.25,
+   "unit": "x",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.1
+  },
+  {
+   "fault": "friction",
+   "joint": "base",
+   "magnitude": 1.5,
+   "unit": "x",
+   "n": 12,
+   "detected": 2,
+   "detection_rate": 0.167,
+   "detection_ci95": [
+    0.047,
+    0.448
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 1,
+   "median_score": 2.2
+  },
+  {
+   "fault": "friction",
+   "joint": "base",
+   "magnitude": 2.0,
+   "unit": "x",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 1,
+   "median_score": 2.35
+  },
+  {
+   "fault": "friction",
+   "joint": "base",
+   "magnitude": 3.0,
+   "unit": "x",
+   "n": 12,
+   "detected": 11,
+   "detection_rate": 0.917,
+   "detection_ci95": [
+    0.6461,
+    0.9851
+   ],
+   "type_correct": 11,
+   "type_and_joint_correct": 11,
+   "median_score": 4.17
+  },
+  {
+   "fault": "friction",
+   "joint": "shoulder",
+   "magnitude": 1.25,
+   "unit": "x",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.38
+  },
+  {
+   "fault": "friction",
+   "joint": "shoulder",
+   "magnitude": 1.5,
+   "unit": "x",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 0,
+   "median_score": 2.32
+  },
+  {
+   "fault": "friction",
+   "joint": "shoulder",
+   "magnitude": 2.0,
+   "unit": "x",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.3
+  },
+  {
+   "fault": "friction",
+   "joint": "shoulder",
+   "magnitude": 3.0,
+   "unit": "x",
+   "n": 12,
+   "detected": 7,
+   "detection_rate": 0.583,
+   "detection_ci95": [
+    0.3195,
+    0.8067
+   ],
+   "type_correct": 6,
+   "type_and_joint_correct": 6,
+   "median_score": 3.79
+  },
+  {
+   "fault": "friction",
+   "joint": "elbow",
+   "magnitude": 1.25,
+   "unit": "x",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.29
+  },
+  {
+   "fault": "friction",
+   "joint": "elbow",
+   "magnitude": 1.5,
+   "unit": "x",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.33
+  },
+  {
+   "fault": "friction",
+   "joint": "elbow",
+   "magnitude": 2.0,
+   "unit": "x",
+   "n": 12,
+   "detected": 3,
+   "detection_rate": 0.25,
+   "detection_ci95": [
+    0.0889,
+    0.5323
+   ],
+   "type_correct": 2,
+   "type_and_joint_correct": 2,
+   "median_score": 3.08
+  },
+  {
+   "fault": "friction",
+   "joint": "elbow",
+   "magnitude": 3.0,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 5.94
+  },
+  {
+   "fault": "friction",
+   "joint": "wrist_pitch",
+   "magnitude": 1.25,
+   "unit": "x",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.51
+  },
+  {
+   "fault": "friction",
+   "joint": "wrist_pitch",
+   "magnitude": 1.5,
+   "unit": "x",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 1,
+   "type_and_joint_correct": 1,
+   "median_score": 2.63
+  },
+  {
+   "fault": "friction",
+   "joint": "wrist_pitch",
+   "magnitude": 2.0,
+   "unit": "x",
+   "n": 12,
+   "detected": 9,
+   "detection_rate": 0.75,
+   "detection_ci95": [
+    0.4677,
+    0.9111
+   ],
+   "type_correct": 9,
+   "type_and_joint_correct": 9,
+   "median_score": 5.01
+  },
+  {
+   "fault": "friction",
+   "joint": "wrist_pitch",
+   "magnitude": 3.0,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 10.58
+  },
+  {
+   "fault": "friction",
+   "joint": "wrist_roll",
+   "magnitude": 1.25,
+   "unit": "x",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.31
+  },
+  {
+   "fault": "friction",
+   "joint": "wrist_roll",
+   "magnitude": 1.5,
+   "unit": "x",
+   "n": 12,
+   "detected": 6,
+   "detection_rate": 0.5,
+   "detection_ci95": [
+    0.2538,
+    0.7462
+   ],
+   "type_correct": 4,
+   "type_and_joint_correct": 4,
+   "median_score": 3.43
+  },
+  {
+   "fault": "friction",
+   "joint": "wrist_roll",
+   "magnitude": 2.0,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 5.97
+  },
+  {
+   "fault": "friction",
+   "joint": "wrist_roll",
+   "magnitude": 3.0,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 10.16
+  },
+  {
+   "fault": "gain",
+   "joint": "base",
+   "magnitude": 0.9,
+   "unit": "x",
+   "n": 12,
+   "detected": 10,
+   "detection_rate": 0.833,
+   "detection_ci95": [
+    0.552,
+    0.953
+   ],
+   "type_correct": 9,
+   "type_and_joint_correct": 9,
+   "median_score": 5.73
+  },
+  {
+   "fault": "gain",
+   "joint": "base",
+   "magnitude": 0.8,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 15.32
+  },
+  {
+   "fault": "gain",
+   "joint": "base",
+   "magnitude": 0.6,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 42.45
+  },
+  {
+   "fault": "gain",
+   "joint": "base",
+   "magnitude": 0.4,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 92.13
+  },
+  {
+   "fault": "gain",
+   "joint": "shoulder",
+   "magnitude": 0.9,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 7.79
+  },
+  {
+   "fault": "gain",
+   "joint": "shoulder",
+   "magnitude": 0.8,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 17.61
+  },
+  {
+   "fault": "gain",
+   "joint": "shoulder",
+   "magnitude": 0.6,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 54.2
+  },
+  {
+   "fault": "gain",
+   "joint": "shoulder",
+   "magnitude": 0.4,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 136.6
+  },
+  {
+   "fault": "gain",
+   "joint": "elbow",
+   "magnitude": 0.9,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 9.35
+  },
+  {
+   "fault": "gain",
+   "joint": "elbow",
+   "magnitude": 0.8,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 24.65
+  },
+  {
+   "fault": "gain",
+   "joint": "elbow",
+   "magnitude": 0.6,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 80.83
+  },
+  {
+   "fault": "gain",
+   "joint": "elbow",
+   "magnitude": 0.4,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 198.94
+  },
+  {
+   "fault": "gain",
+   "joint": "wrist_pitch",
+   "magnitude": 0.9,
+   "unit": "x",
+   "n": 12,
+   "detected": 9,
+   "detection_rate": 0.75,
+   "detection_ci95": [
+    0.4677,
+    0.9111
+   ],
+   "type_correct": 9,
+   "type_and_joint_correct": 9,
+   "median_score": 4.37
+  },
+  {
+   "fault": "gain",
+   "joint": "wrist_pitch",
+   "magnitude": 0.8,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 11.82
+  },
+  {
+   "fault": "gain",
+   "joint": "wrist_pitch",
+   "magnitude": 0.6,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 37.54
+  },
+  {
+   "fault": "gain",
+   "joint": "wrist_pitch",
+   "magnitude": 0.4,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 99.37
+  },
+  {
+   "fault": "gain",
+   "joint": "wrist_roll",
+   "magnitude": 0.9,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 11,
+   "type_and_joint_correct": 11,
+   "median_score": 7.85
+  },
+  {
+   "fault": "gain",
+   "joint": "wrist_roll",
+   "magnitude": 0.8,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 23.63
+  },
+  {
+   "fault": "gain",
+   "joint": "wrist_roll",
+   "magnitude": 0.6,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 99.98
+  },
+  {
+   "fault": "gain",
+   "joint": "wrist_roll",
+   "magnitude": 0.4,
+   "unit": "x",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 260.88
+  },
+  {
+   "fault": "backlash",
+   "joint": "base",
+   "magnitude": 0.1,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 11,
+   "type_and_joint_correct": 11,
+   "median_score": 5.24
+  },
+  {
+   "fault": "backlash",
+   "joint": "base",
+   "magnitude": 0.25,
+   "unit": "deg",
+   "n": 12,
+   "detected": 11,
+   "detection_rate": 0.917,
+   "detection_ci95": [
+    0.6461,
+    0.9851
+   ],
+   "type_correct": 10,
+   "type_and_joint_correct": 10,
+   "median_score": 5.08
+  },
+  {
+   "fault": "backlash",
+   "joint": "base",
+   "magnitude": 0.5,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 15.08
+  },
+  {
+   "fault": "backlash",
+   "joint": "base",
+   "magnitude": 1.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 33.54
+  },
+  {
+   "fault": "backlash",
+   "joint": "shoulder",
+   "magnitude": 0.1,
+   "unit": "deg",
+   "n": 12,
+   "detected": 0,
+   "detection_rate": 0.0,
+   "detection_ci95": [
+    0.0,
+    0.2425
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.74
+  },
+  {
+   "fault": "backlash",
+   "joint": "shoulder",
+   "magnitude": 0.25,
+   "unit": "deg",
+   "n": 12,
+   "detected": 11,
+   "detection_rate": 0.917,
+   "detection_ci95": [
+    0.6461,
+    0.9851
+   ],
+   "type_correct": 11,
+   "type_and_joint_correct": 11,
+   "median_score": 3.77
+  },
+  {
+   "fault": "backlash",
+   "joint": "shoulder",
+   "magnitude": 0.5,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 8.76
+  },
+  {
+   "fault": "backlash",
+   "joint": "shoulder",
+   "magnitude": 1.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 16.43
+  },
+  {
+   "fault": "backlash",
+   "joint": "elbow",
+   "magnitude": 0.1,
+   "unit": "deg",
+   "n": 12,
+   "detected": 6,
+   "detection_rate": 0.5,
+   "detection_ci95": [
+    0.2538,
+    0.7462
+   ],
+   "type_correct": 4,
+   "type_and_joint_correct": 4,
+   "median_score": 3.77
+  },
+  {
+   "fault": "backlash",
+   "joint": "elbow",
+   "magnitude": 0.25,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 5.52
+  },
+  {
+   "fault": "backlash",
+   "joint": "elbow",
+   "magnitude": 0.5,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 14.55
+  },
+  {
+   "fault": "backlash",
+   "joint": "elbow",
+   "magnitude": 1.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 28.64
+  },
+  {
+   "fault": "backlash",
+   "joint": "wrist_pitch",
+   "magnitude": 0.1,
+   "unit": "deg",
+   "n": 12,
+   "detected": 1,
+   "detection_rate": 0.083,
+   "detection_ci95": [
+    0.0149,
+    0.3539
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.68
+  },
+  {
+   "fault": "backlash",
+   "joint": "wrist_pitch",
+   "magnitude": 0.25,
+   "unit": "deg",
+   "n": 12,
+   "detected": 11,
+   "detection_rate": 0.917,
+   "detection_ci95": [
+    0.6461,
+    0.9851
+   ],
+   "type_correct": 11,
+   "type_and_joint_correct": 11,
+   "median_score": 4.6
+  },
+  {
+   "fault": "backlash",
+   "joint": "wrist_pitch",
+   "magnitude": 0.5,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 8.29
+  },
+  {
+   "fault": "backlash",
+   "joint": "wrist_pitch",
+   "magnitude": 1.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 17.03
+  },
+  {
+   "fault": "backlash",
+   "joint": "wrist_roll",
+   "magnitude": 0.1,
+   "unit": "deg",
+   "n": 12,
+   "detected": 2,
+   "detection_rate": 0.167,
+   "detection_ci95": [
+    0.047,
+    0.448
+   ],
+   "type_correct": 0,
+   "type_and_joint_correct": 0,
+   "median_score": 2.46
+  },
+  {
+   "fault": "backlash",
+   "joint": "wrist_roll",
+   "magnitude": 0.25,
+   "unit": "deg",
+   "n": 12,
+   "detected": 10,
+   "detection_rate": 0.833,
+   "detection_ci95": [
+    0.552,
+    0.953
+   ],
+   "type_correct": 10,
+   "type_and_joint_correct": 10,
+   "median_score": 4.39
+  },
+  {
+   "fault": "backlash",
+   "joint": "wrist_roll",
+   "magnitude": 0.5,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 10.92
+  },
+  {
+   "fault": "backlash",
+   "joint": "wrist_roll",
+   "magnitude": 1.0,
+   "unit": "deg",
+   "n": 12,
+   "detected": 12,
+   "detection_rate": 1.0,
+   "detection_ci95": [
+    0.7575,
+    1.0
+   ],
+   "type_correct": 12,
+   "type_and_joint_correct": 12,
+   "median_score": 34.39
+  }
+ ],
+ "magnitude": {
+  "on_grid_test": {
+   "payload": {
+    "unit": "kg",
+    "runs": 48,
+    "detected_and_labelled_right": 47,
+    "share_labelled_right": 0.979,
+    "oracle_label_median_abs_error": 0.0026,
+    "median_abs_error_continuous": 0.0027,
+    "median_abs_error_grid_snap": 0.0,
+    "median_rel_error_continuous": 0.0277,
+    "median_rel_error_grid_snap": 0.0,
+    "p90_abs_error_continuous": 0.0087,
+    "p90_abs_error_grid_snap": 0.0
+   },
+   "zero_offset": {
+    "unit": "deg",
+    "runs": 300,
+    "detected_and_labelled_right": 63,
+    "share_labelled_right": 0.21,
+    "oracle_label_median_abs_error": 0.2806,
+    "median_abs_error_continuous": 0.0694,
+    "median_abs_error_grid_snap": 0.0,
+    "median_rel_error_continuous": 0.0411,
+    "median_rel_error_grid_snap": 0.0,
+    "p90_abs_error_continuous": 0.6079,
+    "p90_abs_error_grid_snap": 1.0
+   },
+   "friction": {
+    "unit": "x",
+    "runs": 240,
+    "detected_and_labelled_right": 83,
+    "share_labelled_right": 0.346,
+    "oracle_label_median_abs_error": 0.125,
+    "median_abs_error_continuous": 0.0963,
+    "median_abs_error_grid_snap": 0.0,
+    "median_rel_error_continuous": 0.0653,
+    "median_rel_error_grid_snap": 0.0,
+    "p90_abs_error_continuous": 0.5271,
+    "p90_abs_error_grid_snap": 1.0
+   },
+   "gain": {
+    "unit": "x",
+    "runs": 240,
+    "detected_and_labelled_right": 233,
+    "share_labelled_right": 0.971,
+    "oracle_label_median_abs_error": 0.0073,
+    "median_abs_error_continuous": 0.0075,
+    "median_abs_error_grid_snap": 0.0,
+    "median_rel_error_continuous": 0.0198,
+    "median_rel_error_grid_snap": 0.0,
+    "p90_abs_error_continuous": 0.0278,
+    "p90_abs_error_grid_snap": 0.0
+   },
+   "backlash": {
+    "unit": "deg",
+    "runs": 240,
+    "detected_and_labelled_right": 189,
+    "share_labelled_right": 0.787,
+    "oracle_label_median_abs_error": 0.0293,
+    "median_abs_error_continuous": 0.0336,
+    "median_abs_error_grid_snap": 0.0,
+    "median_rel_error_continuous": 0.0732,
+    "median_rel_error_grid_snap": 0.0,
+    "p90_abs_error_continuous": 0.1054,
+    "p90_abs_error_grid_snap": 0.0
+   }
+  },
+  "off_grid_test": {
+   "payload": {
+    "unit": "kg",
+    "runs": 36,
+    "detected_and_labelled_right": 36,
+    "share_labelled_right": 1.0,
+    "oracle_label_median_abs_error": 0.0034,
+    "median_abs_error_continuous": 0.0034,
+    "median_abs_error_grid_snap": 0.025,
+    "median_rel_error_continuous": 0.0448,
+    "median_rel_error_grid_snap": 0.3333,
+    "p90_abs_error_continuous": 0.0088,
+    "p90_abs_error_grid_snap": 0.05
+   },
+   "zero_offset": {
+    "unit": "deg",
+    "runs": 240,
+    "detected_and_labelled_right": 52,
+    "share_labelled_right": 0.217,
+    "oracle_label_median_abs_error": 0.5,
+    "median_abs_error_continuous": 0.0791,
+    "median_abs_error_grid_snap": 0.5,
+    "median_rel_error_continuous": 0.0662,
+    "median_rel_error_grid_snap": 0.3333,
+    "p90_abs_error_continuous": 0.4802,
+    "p90_abs_error_grid_snap": 0.5
+   },
+   "friction": {
+    "unit": "x",
+    "runs": 180,
+    "detected_and_labelled_right": 58,
+    "share_labelled_right": 0.322,
+    "oracle_label_median_abs_error": 0.1755,
+    "median_abs_error_continuous": 0.285,
+    "median_abs_error_grid_snap": 0.5,
+    "median_rel_error_continuous": 0.2564,
+    "median_rel_error_grid_snap": 0.3333,
+    "p90_abs_error_continuous": 0.5,
+    "p90_abs_error_grid_snap": 0.5
+   },
+   "gain": {
+    "unit": "x",
+    "runs": 180,
+    "detected_and_labelled_right": 180,
+    "share_labelled_right": 1.0,
+    "oracle_label_median_abs_error": 0.0188,
+    "median_abs_error_continuous": 0.0188,
+    "median_abs_error_grid_snap": 0.1,
+    "median_rel_error_continuous": 0.0524,
+    "median_rel_error_grid_snap": 0.3333,
+    "p90_abs_error_continuous": 0.0439,
+    "p90_abs_error_grid_snap": 0.1
+   },
+   "backlash": {
+    "unit": "deg",
+    "runs": 180,
+    "detected_and_labelled_right": 158,
+    "share_labelled_right": 0.878,
+    "oracle_label_median_abs_error": 0.0452,
+    "median_abs_error_continuous": 0.0458,
+    "median_abs_error_grid_snap": 0.125,
+    "median_rel_error_continuous": 0.1043,
+    "median_rel_error_grid_snap": 0.3333,
+    "p90_abs_error_continuous": 0.1139,
+    "p90_abs_error_grid_snap": 0.25
+   }
+  }
+ },
+ "magnitude_maps": [
+  {
+   "fault": "payload",
+   "joint": null,
+   "feature": "elbow.load_bias",
+   "grid": [
+    0.02,
+    0.05,
+    0.1,
+    0.2
+   ]
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "base",
+   "feature": "base.pos_dir",
+   "grid": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "shoulder",
+   "feature": "shoulder.zero",
+   "grid": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "elbow",
+   "feature": "elbow.zero",
+   "grid": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_pitch",
+   "feature": "wrist_pitch.zero",
+   "grid": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "fault": "zero_offset",
+   "joint": "wrist_roll",
+   "feature": "wrist_roll.zero",
+   "grid": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "fault": "friction",
+   "joint": "base",
+   "feature": "base.fric",
+   "grid": [
+    1.25,
+    1.5,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "fault": "friction",
+   "joint": "shoulder",
+   "feature": "shoulder.fric",
+   "grid": [
+    1.25,
+    1.5,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "fault": "friction",
+   "joint": "elbow",
+   "feature": "elbow.fric",
+   "grid": [
+    1.25,
+    1.5,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "fault": "friction",
+   "joint": "wrist_pitch",
+   "feature": "wrist_pitch.fric",
+   "grid": [
+    1.25,
+    1.5,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "fault": "friction",
+   "joint": "wrist_roll",
+   "feature": "wrist_roll.load_rms",
+   "grid": [
+    1.25,
+    1.5,
+    2.0,
+    3.0
+   ]
+  },
+  {
+   "fault": "gain",
+   "joint": "base",
+   "feature": "base.pos_rms",
+   "grid": [
+    0.4,
+    0.6,
+    0.8,
+    0.9
+   ]
+  },
+  {
+   "fault": "gain",
+   "joint": "shoulder",
+   "feature": "shoulder.pos_dir",
+   "grid": [
+    0.4,
+    0.6,
+    0.8,
+    0.9
+   ]
+  },
+  {
+   "fault": "gain",
+   "joint": "elbow",
+   "feature": "elbow.pos_bias",
+   "grid": [
+    0.4,
+    0.6,
+    0.8,
+    0.9
+   ]
+  },
+  {
+   "fault": "gain",
+   "joint": "wrist_pitch",
+   "feature": "wrist_pitch.pos_hyst",
+   "grid": [
+    0.4,
+    0.6,
+    0.8,
+    0.9
+   ]
+  },
+  {
+   "fault": "gain",
+   "joint": "wrist_roll",
+   "feature": "shoulder.pos_hyst",
+   "grid": [
+    0.4,
+    0.6,
+    0.8,
+    0.9
+   ]
+  },
+  {
+   "fault": "backlash",
+   "joint": "base",
+   "feature": "base.pos_hyst",
+   "grid": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "fault": "backlash",
+   "joint": "shoulder",
+   "feature": "shoulder.pos_bias",
+   "grid": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "fault": "backlash",
+   "joint": "elbow",
+   "feature": "elbow.pos_dir",
+   "grid": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "fault": "backlash",
+   "joint": "wrist_pitch",
+   "feature": "wrist_pitch.pos_rms",
+   "grid": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "fault": "backlash",
+   "joint": "wrist_roll",
+   "feature": "wrist_roll.pos_rms",
+   "grid": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+   ]
+  }
+ ],
+ "multi_fault": {
+  "outcomes": [
+   "missed",
+   "one_named",
+   "one_named_other_in_neighbours",
+   "right_type_wrong_joint",
+   "neither"
+  ],
+  "magnitudes": {
+   "zero_offset": 2.0,
+   "friction": 3.0,
+   "gain": 0.6,
+   "backlash": 0.5,
+   "payload": 0.1
+  },
+  "runs_per_pair": 24,
+  "by_pair": {
+   "payload+zero_offset": {
+    "named:payload": 24,
+    "one_named": 24,
+    "n": 24
+   },
+   "payload+friction": {
+    "named:payload": 24,
+    "one_named": 24,
+    "n": 24
+   },
+   "payload+gain": {
+    "named:payload": 13,
+    "one_named_other_in_neighbours": 17,
+    "n": 24,
+    "one_named": 7,
+    "named:gain": 11
+   },
+   "payload+backlash": {
+    "named:payload": 24,
+    "one_named": 24,
+    "n": 24
+   },
+   "zero_offset+zero_offset": {
+    "named:zero_offset": 24,
+    "one_named": 24,
+    "n": 24
+   },
+   "zero_offset+friction": {
+    "named:zero_offset": 23,
+    "one_named": 16,
+    "n": 24,
+    "one_named_other_in_neighbours": 8,
+    "named:friction": 1
+   },
+   "zero_offset+gain": {
+    "named:gain": 24,
+    "one_named": 24,
+    "n": 24
+   },
+   "zero_offset+backlash": {
+    "named:zero_offset": 11,
+    "one_named": 2,
+    "n": 24,
+    "named:backlash": 13,
+    "one_named_other_in_neighbours": 22
+   },
+   "friction+friction": {
+    "named:friction": 24,
+    "one_named": 15,
+    "n": 24,
+    "one_named_other_in_neighbours": 9
+   },
+   "friction+gain": {
+    "named:gain": 24,
+    "one_named": 24,
+    "n": 24
+   },
+   "friction+backlash": {
+    "named:backlash": 20,
+    "one_named": 16,
+    "n": 24,
+    "one_named_other_in_neighbours": 8,
+    "named:friction": 4
+   },
+   "gain+gain": {
+    "named:gain": 24,
+    "one_named": 9,
+    "n": 24,
+    "one_named_other_in_neighbours": 15
+   },
+   "gain+backlash": {
+    "named:gain": 24,
+    "one_named": 24,
+    "n": 24
+   },
+   "backlash+backlash": {
+    "named:backlash": 24,
+    "one_named_other_in_neighbours": 16,
+    "n": 24,
+    "one_named": 8
+   }
+  },
+  "totals": {
+   "both_visible_alone": {
+    "one_named": 194,
+    "n": 284,
+    "one_named_other_in_neighbours": 90
+   },
+   "all": {
+    "one_named": 241,
+    "n": 336,
+    "one_named_other_in_neighbours": 95
+   },
+   "one_or_both_weak_alone": {
+    "one_named": 47,
+    "n": 52,
+    "one_named_other_in_neighbours": 5
+   }
+  }
+ },
+ "healthy_noise_floor_mean_std": {
+  "base": {
+   "pos_rms": [
+    0.3005,
+    0.0068
+   ],
+   "load_rms": [
+    8.0758,
+    0.7854
+   ],
+   "fric": [
+    0.0265,
+    0.0057
+   ],
+   "zero": [
+    0.0,
+    0.0
+   ]
+  },
+  "shoulder": {
+   "pos_rms": [
+    0.9702,
+    0.0154
+   ],
+   "load_rms": [
+    9.8522,
+    1.5695
+   ],
+   "fric": [
+    0.056,
+    0.0178
+   ],
+   "zero": [
+    0.2527,
+    0.1353
+   ]
+  },
+  "elbow": {
+   "pos_rms": [
+    0.8821,
+    0.0103
+   ],
+   "load_rms": [
+    10.1115,
+    1.2614
+   ],
+   "fric": [
+    0.0517,
+    0.0113
+   ],
+   "zero": [
+    -0.0532,
+    0.5958
+   ]
+  },
+  "wrist_pitch": {
+   "pos_rms": [
+    0.6785,
+    0.0178
+   ],
+   "load_rms": [
+    11.907,
+    1.2287
+   ],
+   "fric": [
+    0.0552,
+    0.0058
+   ],
+   "zero": [
+    0.1892,
+    1.0396
+   ]
+  },
+  "wrist_roll": {
+   "pos_rms": [
+    0.308,
+    0.0075
+   ],
+   "load_rms": [
+    13.7724,
+    1.4211
+   ],
+   "fric": [
+    0.0364,
+    0.0031
+   ],
+   "zero": [
+    0.1775,
+    0.9141
+   ]
+  }
+ }
+}

@@ -1,0 +1,238 @@
+{
+ "format": "armdoctor-report/1",
+ "robot": "roarm_m3",
+ "episode": "ep_friction_wrist_pitch_3.json",
+ "status": "attention",
+ "score_max_abs_z": 8.67,
+ "threshold": 3.91,
+ "false_alarm_target": 0.05,
+ "feedback_lag_s": 0.055,
+ "joints": [
+  {
+   "joint": "base",
+   "status": "ok",
+   "max_abs_z": 2.25,
+   "top_features": [
+    {
+     "feature": "pos_rms",
+     "z": -2.25
+    },
+    {
+     "feature": "pos_hyst",
+     "z": -0.87
+    },
+    {
+     "feature": "load_rms",
+     "z": -0.45
+    }
+   ],
+   "estimates": {
+    "fric": {
+     "label": "sweep friction",
+     "unit": "N*m",
+     "value": 0.0269,
+     "healthy_mean": 0.0269,
+     "healthy_std": 0.0078
+    }
+   }
+  },
+  {
+   "joint": "shoulder",
+   "status": "ok",
+   "max_abs_z": 1.02,
+   "top_features": [
+    {
+     "feature": "load_bias",
+     "z": 1.02
+    },
+    {
+     "feature": "pos_bias",
+     "z": -0.8
+    },
+    {
+     "feature": "pos_rms",
+     "z": -0.76
+    }
+   ],
+   "estimates": {
+    "zero": {
+     "label": "zero offset estimate",
+     "unit": "deg",
+     "value": 0.2947,
+     "healthy_mean": 0.2393,
+     "healthy_std": 0.1395
+    },
+    "fric": {
+     "label": "sweep friction",
+     "unit": "N*m",
+     "value": 0.0554,
+     "healthy_mean": 0.0584,
+     "healthy_std": 0.0252
+    }
+   }
+  },
+  {
+   "joint": "elbow",
+   "status": "ok",
+   "max_abs_z": 1.63,
+   "top_features": [
+    {
+     "feature": "pos_bias",
+     "z": -1.63
+    },
+    {
+     "feature": "pos_rms",
+     "z": -1.52
+    },
+    {
+     "feature": "pos_dir",
+     "z": -1.35
+    }
+   ],
+   "estimates": {
+    "zero": {
+     "label": "zero offset estimate",
+     "unit": "deg",
+     "value": -0.6869,
+     "healthy_mean": -0.0964,
+     "healthy_std": 0.5968
+    },
+    "fric": {
+     "label": "sweep friction",
+     "unit": "N*m",
+     "value": 0.0451,
+     "healthy_mean": 0.0522,
+     "healthy_std": 0.0133
+    }
+   }
+  },
+  {
+   "joint": "wrist_pitch",
+   "status": "attention",
+   "max_abs_z": 8.67,
+   "top_features": [
+    {
+     "feature": "load_rms",
+     "z": 8.67
+    },
+    {
+     "feature": "fric",
+     "z": 6.86
+    },
+    {
+     "feature": "pos_dir",
+     "z": -2.85
+    }
+   ],
+   "estimates": {
+    "zero": {
+     "label": "zero offset estimate",
+     "unit": "deg",
+     "value": 0.6662,
+     "healthy_mean": 0.4277,
+     "healthy_std": 0.9775
+    },
+    "fric": {
+     "label": "sweep friction",
+     "unit": "N*m",
+     "value": 0.0972,
+     "healthy_mean": 0.0547,
+     "healthy_std": 0.0062
+    }
+   }
+  },
+  {
+   "joint": "wrist_roll",
+   "status": "ok",
+   "max_abs_z": 1.44,
+   "top_features": [
+    {
+     "feature": "fric",
+     "z": 1.44
+    },
+    {
+     "feature": "pos_bias",
+     "z": -1.26
+    },
+    {
+     "feature": "pos_dir",
+     "z": -1.0
+    }
+   ],
+   "estimates": {
+    "zero": {
+     "label": "zero offset estimate",
+     "unit": "deg",
+     "value": 0.1832,
+     "healthy_mean": 0.0423,
+     "healthy_std": 0.9595
+    },
+    "fric": {
+     "label": "sweep friction",
+     "unit": "N*m",
+     "value": 0.041,
+     "healthy_mean": 0.0362,
+     "healthy_std": 0.0033
+    }
+   }
+  }
+ ],
+ "payload_estimate": {
+  "value_kg": -0.0027,
+  "healthy_mean": 0.0023,
+  "healthy_std": 0.004,
+  "z": -1.24
+ },
+ "diagnosis": {
+  "fault": "friction",
+  "joint": "wrist_pitch",
+  "magnitude": 2.9232,
+  "unit": "x",
+  "magnitude_method": "interpolated on feature wrist_pitch.load_rms (training range 1.5 to 3, clamped)",
+  "nearest_examples": [
+   {
+    "fault": "friction",
+    "joint": "wrist_pitch",
+    "magnitude": 3.0,
+    "distance": 5.89
+   },
+   {
+    "fault": "friction",
+    "joint": "wrist_pitch",
+    "magnitude": 2.0,
+    "distance": 6.84
+   },
+   {
+    "fault": "friction",
+    "joint": "wrist_pitch",
+    "magnitude": 3.0,
+    "distance": 7.41
+   },
+   {
+    "fault": "friction",
+    "joint": "wrist_pitch",
+    "magnitude": 3.0,
+    "distance": 7.72
+   },
+   {
+    "fault": "friction",
+    "joint": "wrist_pitch",
+    "magnitude": 2.0,
+    "distance": 7.96
+   }
+  ],
+  "note": "nearest labelled examples in z-space; the examples come from synthetic plant faults, 4 runs per cell, 68 cells"
+ },
+ "warnings": [],
+ "baseline": {
+  "source": "synthetic plant: 60 healthy runs fit, 60 others set the threshold",
+  "healthy_fit_runs": 60,
+  "healthy_threshold_runs": 60,
+  "classifier_source": "synthetic plant faults, 4 runs per cell, 68 cells"
+ },
+ "selftest": {
+  "design": "v2",
+  "fingerprint": "7f71e72b6eeac64e"
+ },
+ "disclaimer": "armdoctor compares a recorded self-test with a nominal MuJoCo model. Its detector and classifier have been evaluated in simulation only, against a synthetic plant; they are not validated on hardware."
+}

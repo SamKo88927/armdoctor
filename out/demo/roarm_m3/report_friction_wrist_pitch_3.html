@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>armdoctor report: roarm_m3</title>
+<style>
+body{font:14px/1.45 system-ui,-apple-system,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#202124}
+h1{font-size:20px;margin:0 0 4px} .small{color:#5f6368;font-size:12px}
+.status{display:inline-block;padding:2px 10px;border-radius:10px;font-weight:600}
+.status.ok{background:#e6f4ea;color:#137333} .status.attention{background:#fce8e6;color:#b3261e}
+table{border-collapse:collapse;width:100%;margin:12px 0} td,th{border-bottom:1px solid #e0e0e0;padding:6px 8px;
+text-align:left;vertical-align:top} tr.attention td:first-child{color:#b3261e;font-weight:600}
+.bar{position:relative;height:6px;background:#f1f3f4;margin-top:3px;width:120px}
+.bar div{height:6px} .bar .tick{position:absolute;top:-2px;width:1px;height:10px;background:#202124}
+.diag{font-size:15px} .disclaimer{border-left:3px solid #f9ab00;padding:6px 10px;background:#fef7e0}
+</style></head><body>
+<h1>armdoctor health report</h1>
+<p class="small">robot roarm_m3 · episode ep_friction_wrist_pitch_3.json · self-test v2
+(7f71e72b6eeac64e) · feedback lag 55 ms</p>
+<p><span class="status attention">attention</span>
+anomaly score 8.7 (largest |z|), threshold 3.9
+(set for 5% false alarms on healthy runs)</p>
+<p class='diag'>Most similar fault: <b>friction</b> on <b>wrist_pitch</b>, about 2.92 x.</p><p class='small'>Magnitude: interpolated on feature wrist_pitch.load_rms (training range 1.5 to 3, clamped).</p><p>Nearest examples:</p><ul><li>friction @ wrist_pitch, 3 (distance 5.9)</li><li>friction @ wrist_pitch, 2 (distance 6.8)</li><li>friction @ wrist_pitch, 3 (distance 7.4)</li><li>friction @ wrist_pitch, 3 (distance 7.7)</li><li>friction @ wrist_pitch, 2 (distance 8.0)</li></ul><p class='small'>nearest labelled examples in z-space; the examples come from synthetic plant faults, 4 runs per cell, 68 cells</p><p>Payload estimate at the tool point: -0.003 kg (healthy +0.002 ± 0.004).</p>
+<table><tr><th>joint</th><th>status</th><th>max |z| (tick = threshold)</th><th>top features</th>
+<th>estimates</th></tr><tr class='ok'><td>base</td><td>ok</td><td>2.2<div class="bar"><div style="width:29%;background:#5f6368"></div><div class="tick" style="left:50%"></div></div></td><td>pos_rms z=-2.2, pos_hyst z=-0.9, load_rms z=-0.5</td><td>sweep friction: +0.0269 N*m (healthy +0.0269 ± 0.0078)</td></tr><tr class='ok'><td>shoulder</td><td>ok</td><td>1.0<div class="bar"><div style="width:13%;background:#5f6368"></div><div class="tick" style="left:50%"></div></div></td><td>load_bias z=+1.0, pos_bias z=-0.8, pos_rms z=-0.8</td><td>zero offset estimate: +0.295 deg (healthy +0.239 ± 0.14)<br>sweep friction: +0.0554 N*m (healthy +0.0584 ± 0.025)</td></tr><tr class='ok'><td>elbow</td><td>ok</td><td>1.6<div class="bar"><div style="width:21%;background:#5f6368"></div><div class="tick" style="left:50%"></div></div></td><td>pos_bias z=-1.6, pos_rms z=-1.5, pos_dir z=-1.4</td><td>zero offset estimate: -0.687 deg (healthy -0.0964 ± 0.6)<br>sweep friction: +0.0451 N*m (healthy +0.0522 ± 0.013)</td></tr><tr class='attention'><td>wrist_pitch</td><td>attention</td><td>8.7<div class="bar"><div style="width:100%;background:#b3261e"></div><div class="tick" style="left:50%"></div></div></td><td>load_rms z=+8.7, fric z=+6.9, pos_dir z=-2.9</td><td>zero offset estimate: +0.666 deg (healthy +0.428 ± 0.98)<br>sweep friction: +0.0972 N*m (healthy +0.0547 ± 0.0062)</td></tr><tr class='ok'><td>wrist_roll</td><td>ok</td><td>1.4<div class="bar"><div style="width:18%;background:#5f6368"></div><div class="tick" style="left:50%"></div></div></td><td>fric z=+1.4, pos_bias z=-1.3, pos_dir z=-1.0</td><td>zero offset estimate: +0.183 deg (healthy +0.0423 ± 0.96)<br>sweep friction: +0.041 N*m (healthy +0.0362 ± 0.0033)</td></tr></table>
+
+<p class="small">Baseline: source: synthetic plant: 60 healthy runs fit, 60 others set the threshold, healthy_fit_runs: 60, healthy_threshold_runs: 60, classifier_source: synthetic plant faults, 4 runs per cell, 68 cells</p>
+<p class="disclaimer">armdoctor compares a recorded self-test with a nominal MuJoCo model. Its detector and classifier have been evaluated in simulation only, against a synthetic plant; they are not validated on hardware.</p>
+</body></html>

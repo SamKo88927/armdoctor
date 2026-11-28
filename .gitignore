@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+out/episodes/
+out/stage2/*/features.json
+out/stage2/run.log
+out/demo/*/ep_*.json
+out/demo/*/baseline.json
+out/*.log
+out/stage2/*.log
+dist/
+out/study/*/features.json
+out/study/*.log

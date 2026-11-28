@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>armdoctor report: ur5e</title>
+<style>
+body{font:14px/1.45 system-ui,-apple-system,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#202124}
+h1{font-size:20px;margin:0 0 4px} .small{color:#5f6368;font-size:12px}
+.status{display:inline-block;padding:2px 10px;border-radius:10px;font-weight:600}
+.status.ok{background:#e6f4ea;color:#137333} .status.attention{background:#fce8e6;color:#b3261e}
+table{border-collapse:collapse;width:100%;margin:12px 0} td,th{border-bottom:1px solid #e0e0e0;padding:6px 8px;
+text-align:left;vertical-align:top} tr.attention td:first-child{color:#b3261e;font-weight:600}
+.bar{position:relative;height:6px;background:#f1f3f4;margin-top:3px;width:120px}
+.bar div{height:6px} .bar .tick{position:absolute;top:-2px;width:1px;height:10px;background:#202124}
+.diag{font-size:15px} .disclaimer{border-left:3px solid #f9ab00;padding:6px 10px;background:#fef7e0}
+</style></head><body>
+<h1>armdoctor health report</h1>
+<p class="small">robot ur5e · episode ep_gain_shoulder_pan_joint_0.6.json · self-test v2
+(09794dad75a936c4) · feedback lag 80 ms</p>
+<p><span class="status attention">attention</span>
+anomaly score 32.8 (largest |z|), threshold 3.4
+(set for 5% false alarms on healthy runs)</p>
+<p class='diag'>Most similar fault: <b>gain</b> on <b>shoulder_pan_joint</b>, about 0.597 x.</p><p class='small'>Magnitude: interpolated on feature shoulder_pan_joint.pos_hyst (training range 0.4 to 0.8, clamped).</p><p>Nearest examples:</p><ul><li>gain @ shoulder_pan_joint, 0.6 (distance 9.0)</li><li>gain @ shoulder_pan_joint, 0.6 (distance 10.4)</li><li>gain @ shoulder_pan_joint, 0.6 (distance 10.5)</li><li>gain @ shoulder_pan_joint, 0.6 (distance 11.8)</li><li>gain @ shoulder_pan_joint, 0.8 (distance 32.1)</li></ul><p class='small'>nearest labelled examples in z-space; the examples come from synthetic plant faults, 4 runs per cell, 81 cells</p><p>Payload estimate at the tool point: -0.005 kg (healthy +0.018 ± 0.024).</p>
+<table><tr><th>joint</th><th>status</th><th>max |z| (tick = threshold)</th><th>top features</th>
+<th>estimates</th></tr><tr class='attention'><td>shoulder_pan_joint</td><td>attention</td><td>32.8<div class="bar"><div style="width:100%;background:#b3261e"></div><div class="tick" style="left:50%"></div></div></td><td>pos_hyst z=+32.8, pos_dir z=-30.5, pos_rms z=+18.9</td><td>sweep friction: +1.28 N*m (healthy +1.5 ± 0.21)</td></tr><tr class='ok'><td>shoulder_lift_joint</td><td>ok</td><td>1.7<div class="bar"><div style="width:25%;background:#5f6368"></div><div class="tick" style="left:50%"></div></div></td><td>load_bias z=+1.7, fric z=-1.6, pos_rms z=-1.4</td><td>zero offset estimate: +0.34 deg (healthy +0.22 ± 0.18)<br>sweep friction: +1.17 N*m (healthy +1.58 ± 0.25)</td></tr><tr class='ok'><td>elbow_joint</td><td>ok</td><td>1.8<div class="bar"><div style="width:27%;background:#5f6368"></div><div class="tick" style="left:50%"></div></div></td><td>load_bias z=+1.8, pos_dir z=+1.7, pos_hyst z=-1.4</td><td>zero offset estimate: +0.765 deg (healthy +0.855 ± 0.7)<br>sweep friction: +1.46 N*m (healthy +1.65 ± 0.24)</td></tr><tr class='ok'><td>wrist_1_joint</td><td>ok</td><td>2.6<div class="bar"><div style="width:38%;background:#5f6368"></div><div class="tick" style="left:50%"></div></div></td><td>pos_dir z=-2.6, zero z=-1.9, pos_hyst z=-1.2</td><td>zero offset estimate: -3.48 deg (healthy +0.309 ± 2)<br>sweep friction: +0.301 N*m (healthy +0.275 ± 0.044)</td></tr><tr class='ok'><td>wrist_2_joint</td><td>ok</td><td>1.5<div class="bar"><div style="width:22%;background:#5f6368"></div><div class="tick" style="left:50%"></div></div></td><td>load_bias z=+1.5, pos_dir z=+1.4, zero z=-0.8</td><td>zero offset estimate: -0.0896 deg (healthy +0.671 ± 0.99)<br>sweep friction: +0.0971 N*m (healthy +0.11 ± 0.017)</td></tr><tr class='ok'><td>wrist_3_joint</td><td>ok</td><td>1.3<div class="bar"><div style="width:19%;background:#5f6368"></div><div class="tick" style="left:50%"></div></div></td><td>load_bias z=-1.3, load_rms z=+1.2, pos_bias z=+1.2</td><td>sweep friction: +0.333 N*m (healthy +0.287 ± 0.05)</td></tr></table>
+
+<p class="small">Baseline: source: synthetic plant: 60 healthy runs fit, 60 others set the threshold, healthy_fit_runs: 60, healthy_threshold_runs: 60, classifier_source: synthetic plant faults, 4 runs per cell, 81 cells</p>
+<p class="disclaimer">armdoctor compares a recorded self-test with a nominal MuJoCo model. Its detector and classifier have been evaluated in simulation only, against a synthetic plant; they are not validated on hardware.</p>
+</body></html>

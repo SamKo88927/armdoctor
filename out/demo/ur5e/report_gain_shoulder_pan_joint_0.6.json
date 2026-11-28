@@ -1,0 +1,266 @@
+{
+ "format": "armdoctor-report/1",
+ "robot": "ur5e",
+ "episode": "ep_gain_shoulder_pan_joint_0.6.json",
+ "status": "attention",
+ "score_max_abs_z": 32.82,
+ "threshold": 3.41,
+ "false_alarm_target": 0.05,
+ "feedback_lag_s": 0.08,
+ "joints": [
+  {
+   "joint": "shoulder_pan_joint",
+   "status": "attention",
+   "max_abs_z": 32.82,
+   "top_features": [
+    {
+     "feature": "pos_hyst",
+     "z": 32.82
+    },
+    {
+     "feature": "pos_dir",
+     "z": -30.48
+    },
+    {
+     "feature": "pos_rms",
+     "z": 18.9
+    }
+   ],
+   "estimates": {
+    "fric": {
+     "label": "sweep friction",
+     "unit": "N*m",
+     "value": 1.285,
+     "healthy_mean": 1.5025,
+     "healthy_std": 0.2095
+    }
+   }
+  },
+  {
+   "joint": "shoulder_lift_joint",
+   "status": "ok",
+   "max_abs_z": 1.71,
+   "top_features": [
+    {
+     "feature": "load_bias",
+     "z": 1.71
+    },
+    {
+     "feature": "fric",
+     "z": -1.63
+    },
+    {
+     "feature": "pos_rms",
+     "z": -1.44
+    }
+   ],
+   "estimates": {
+    "zero": {
+     "label": "zero offset estimate",
+     "unit": "deg",
+     "value": 0.3397,
+     "healthy_mean": 0.2199,
+     "healthy_std": 0.1763
+    },
+    "fric": {
+     "label": "sweep friction",
+     "unit": "N*m",
+     "value": 1.1658,
+     "healthy_mean": 1.5754,
+     "healthy_std": 0.252
+    }
+   }
+  },
+  {
+   "joint": "elbow_joint",
+   "status": "ok",
+   "max_abs_z": 1.84,
+   "top_features": [
+    {
+     "feature": "load_bias",
+     "z": 1.84
+    },
+    {
+     "feature": "pos_dir",
+     "z": 1.7
+    },
+    {
+     "feature": "pos_hyst",
+     "z": -1.4
+    }
+   ],
+   "estimates": {
+    "zero": {
+     "label": "zero offset estimate",
+     "unit": "deg",
+     "value": 0.7647,
+     "healthy_mean": 0.8554,
+     "healthy_std": 0.7036
+    },
+    "fric": {
+     "label": "sweep friction",
+     "unit": "N*m",
+     "value": 1.4597,
+     "healthy_mean": 1.6531,
+     "healthy_std": 0.2387
+    }
+   }
+  },
+  {
+   "joint": "wrist_1_joint",
+   "status": "ok",
+   "max_abs_z": 2.61,
+   "top_features": [
+    {
+     "feature": "pos_dir",
+     "z": -2.61
+    },
+    {
+     "feature": "zero",
+     "z": -1.91
+    },
+    {
+     "feature": "pos_hyst",
+     "z": -1.21
+    }
+   ],
+   "estimates": {
+    "zero": {
+     "label": "zero offset estimate",
+     "unit": "deg",
+     "value": -3.476,
+     "healthy_mean": 0.3091,
+     "healthy_std": 1.9835
+    },
+    "fric": {
+     "label": "sweep friction",
+     "unit": "N*m",
+     "value": 0.3009,
+     "healthy_mean": 0.2746,
+     "healthy_std": 0.0437
+    }
+   }
+  },
+  {
+   "joint": "wrist_2_joint",
+   "status": "ok",
+   "max_abs_z": 1.51,
+   "top_features": [
+    {
+     "feature": "load_bias",
+     "z": 1.51
+    },
+    {
+     "feature": "pos_dir",
+     "z": 1.41
+    },
+    {
+     "feature": "zero",
+     "z": -0.77
+    }
+   ],
+   "estimates": {
+    "zero": {
+     "label": "zero offset estimate",
+     "unit": "deg",
+     "value": -0.0896,
+     "healthy_mean": 0.6711,
+     "healthy_std": 0.9882
+    },
+    "fric": {
+     "label": "sweep friction",
+     "unit": "N*m",
+     "value": 0.0971,
+     "healthy_mean": 0.1102,
+     "healthy_std": 0.017
+    }
+   }
+  },
+  {
+   "joint": "wrist_3_joint",
+   "status": "ok",
+   "max_abs_z": 1.28,
+   "top_features": [
+    {
+     "feature": "load_bias",
+     "z": -1.28
+    },
+    {
+     "feature": "load_rms",
+     "z": 1.23
+    },
+    {
+     "feature": "pos_bias",
+     "z": 1.21
+    }
+   ],
+   "estimates": {
+    "fric": {
+     "label": "sweep friction",
+     "unit": "N*m",
+     "value": 0.3328,
+     "healthy_mean": 0.2873,
+     "healthy_std": 0.05
+    }
+   }
+  }
+ ],
+ "payload_estimate": {
+  "value_kg": -0.0055,
+  "healthy_mean": 0.018,
+  "healthy_std": 0.0241,
+  "z": -0.98
+ },
+ "diagnosis": {
+  "fault": "gain",
+  "joint": "shoulder_pan_joint",
+  "magnitude": 0.5972,
+  "unit": "x",
+  "magnitude_method": "interpolated on feature shoulder_pan_joint.pos_hyst (training range 0.4 to 0.8, clamped)",
+  "nearest_examples": [
+   {
+    "fault": "gain",
+    "joint": "shoulder_pan_joint",
+    "magnitude": 0.6,
+    "distance": 8.98
+   },
+   {
+    "fault": "gain",
+    "joint": "shoulder_pan_joint",
+    "magnitude": 0.6,
+    "distance": 10.41
+   },
+   {
+    "fault": "gain",
+    "joint": "shoulder_pan_joint",
+    "magnitude": 0.6,
+    "distance": 10.52
+   },
+   {
+    "fault": "gain",
+    "joint": "shoulder_pan_joint",
+    "magnitude": 0.6,
+    "distance": 11.76
+   },
+   {
+    "fault": "gain",
+    "joint": "shoulder_pan_joint",
+    "magnitude": 0.8,
+    "distance": 32.1
+   }
+  ],
+  "note": "nearest labelled examples in z-space; the examples come from synthetic plant faults, 4 runs per cell, 81 cells"
+ },
+ "warnings": [],
+ "baseline": {
+  "source": "synthetic plant: 60 healthy runs fit, 60 others set the threshold",
+  "healthy_fit_runs": 60,
+  "healthy_threshold_runs": 60,
+  "classifier_source": "synthetic plant faults, 4 runs per cell, 81 cells"
+ },
+ "selftest": {
+  "design": "v2",
+  "fingerprint": "09794dad75a936c4"
+ },
+ "disclaimer": "armdoctor compares a recorded self-test with a nominal MuJoCo model. Its detector and classifier have been evaluated in simulation only, against a synthetic plant; they are not validated on hardware."
+}
