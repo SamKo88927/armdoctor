@@ -36,17 +36,27 @@ The alarm threshold is set for 5% false alarms on 1000 healthy runs that were no
 
 ## Install
 
-From a checkout (Python ≥ 3.12, [uv](https://docs.astral.sh/uv/)):
+From PyPI (Python ≥ 3.12):
+
+    pip install armdoctor          # or run without installing: uvx armdoctor --help
+
+From a checkout, with [uv](https://docs.astral.sh/uv/):
 
     uv sync
+
+The quickstart below works either way: drop the `uv run` prefix for a PyPI install.
 
 ## Quickstart: a simulated demo on the UR5e
 
     uv run armdoctor robots                                    # bundled robots + mjguard presets
     uv run armdoctor selftest --robot ur5e -o selftest.json    # refuses to write a test mjguard rejects
-    uv run armdoctor baseline --robot ur5e --selftest selftest.json --simulate 60 --classifier -o baseline.json
+    uv run armdoctor baseline --robot ur5e --selftest selftest.json --simulate 60 --classifier -o baseline.json  # ~2 min
     uv run armdoctor simulate --robot ur5e --selftest selftest.json --seed 7 --fault friction:elbow_joint:2.5 -o ep.json
     uv run armdoctor check ep.json --robot ur5e --baseline baseline.json -o report   # report.json + report.html
+
+The first `--robot ur5e` command downloads MuJoCo Menagerie (once). `baseline --simulate 60` simulates 120 healthy runs
+plus the classifier's training faults; it took about 2 minutes on a 15-core Apple laptop. The `check` step on the
+friction episode above prints `ATTENTION` and names friction on `elbow_joint` at about ×2.2.
 
 The `simulate` step stands in for a real arm. It draws a synthetic episode from the perturbed plant. Repeat
 `--fault` to inject several faults at once. `bash scripts/demo.sh` runs the whole chain on the RoArm-M3 and the
